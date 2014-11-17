@@ -1,10 +1,45 @@
-Welcome to the metafast wiki!
+Welcome to the ***metafast*** wiki!
 
 Fast metagenome analysis toolkit, version 0.1.0.
 
-Usage:     metafast [<Launch options>] [<Input parameters>]
+Description
+-----------
+***metafast*** --- FAST METAgenome analysis toolkit --- is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
+
+Last stable release can be downloaded at <http://github.com/ulyantsev/metafast/releases>. You need only `metafast.sh` to run metafast on Linux (don't forget `chmod a+x metafast.sh`), and `metafast.bat` on Windows OS. 
+
+### Input files
+***metafast*** accepts input sequence files of *fastq* and *fasta* formats. Input files can also be compressed with *gzip* of *bzip2*.
+
+### Examples
+`metafast.sh -i sample_1.fastq sample_2.fastq` --- runs ***metafast*** on Linux on two samples with reads in *sample_1.fastq* and *sample_2.fastq* and default parameters.
+
+`metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq` --- runs ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq*. <br/>
+`-m 14G` --- using 4 Gb of memory;<br/>
+`-k 7` --- use k-mer size of 7 nucleotides;<br/>
+`-b 0` --- maximal frequency for a k-mer to be assumed erroneous is 0 (all k-mers are good);<br/>
+`-l 8` --- only sequences with at least 8 nucleotides will be added to a component;<br/>
+`-b1 3` --- minimum component size is 3 different k-mers.
+
+### Output
+The last example command will run ***metafast***, and after it finished working directory will contains next information:
+
+size  material      color
+----  ------------  ------------
+9     leather       brown
+10    hemp canvas   natural
+11    glass         transparent
+
+Location                     Tmp
+---------------------------- --------
+workDir/matrices/dist_matrix_&lt;date&gt;_&lt;time&gt;.txt x
+
+
+### oht
+
+Usage:     metafast [&lt;Launch options&gt;] [<Input parameters>]
 Tool:           matrix-builder
-Description:    Builds the distance matrix for input sequences/kmers
+Description:    
 
 Input parameters (all):
 	-k, --k <arg>                           k-mer size (in nucleotides, maximum 31 due to realization details) (optional, default: 31)
