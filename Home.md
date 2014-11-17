@@ -1,15 +1,15 @@
-Welcome to the ***metafast*** wiki!
+Welcome to the ***MetaFast*** wiki!
 
 Fast metagenome analysis toolkit, version 0.1.0.
 
 Description
 -----------
-***metafast*** --- FAST METAgenome analysis toolkit --- is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
+***MetaFast*** --- FAST METAgenome analysis toolkit --- is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
 
 Last stable release can be downloaded at <http://github.com/ulyantsev/metafast/releases>. You need only `metafast.sh` to run metafast on Linux (don't forget `chmod a+x metafast.sh`), and `metafast.bat` on Windows OS. 
 
 ### Input files
-***metafast*** accepts input sequence files of *fastq* and *fasta* formats. Input files can also be compressed with *gzip* of *bzip2*.
+***MetaFast*** accepts input sequence files of *fastq* and *fasta* formats. Input files can also be compressed with *gzip* of *bzip2*.
 
 ### Examples
 `metafast.sh -i sample_1.fastq sample_2.fastq` --- runs ***metafast*** on Linux on two samples with reads in *sample_1.fastq* and *sample_2.fastq* and default parameters.
@@ -22,20 +22,15 @@ Last stable release can be downloaded at <http://github.com/ulyantsev/metafast/r
 `-b1 3` --- minimum component size is 3 different k-mers.
 
 ### Output
-The last example command will run ***metafast***, and after it finished working directory will contains next information:
+The last example command will run ***metafast***, and after it finished working directory will contain next results:
 
-size  material      color
-----  ------------  ------------
-9     leather       brown
-10    hemp canvas   natural
-11    glass         transparent
-
-Location                     Tmp
----------------------------- --------
-workDir/matrices/dist_matrix_&lt;date&gt;_&lt;time&gt;.txt x
+* `workDir/matrices/dist_matrix_<date>_<time>.txt` --- Distance matrix between samples (based on [Bray–Curtis dissimilarity](http://en.wikipedia.org/wiki/Bray%E2%80%93Curtis_dissimilarity));
+* `workDir/kmer-counter-many/stats/<in_file>.stat.txt` --- k-mers frequency statistics;
+* `workDir/components-cutter/components-stat-<b1>-<b2>.txt` --- extracted components statistics
+* `workDir/features-calculator/vectors/<in_file>.vec` --- 
 
 
-### oht
+### Other
 
 Usage:     metafast [&lt;Launch options&gt;] [<Input parameters>]
 Tool:           matrix-builder
