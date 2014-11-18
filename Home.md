@@ -2,6 +2,12 @@ Welcome to the ***MetaFast*** wiki!
 
 Fast metagenome analysis toolkit, version 0.1.0.
 
+Authors:
+* **Software:** *Sergey Kazakov* and *Vladimir Ulyantsev*, ITMO University, Saint-Petersburg.
+* **Testing:** *Veronika Dubinkina*, Moscow Institute of Physics and Technology.
+* **Idea:** *Alexandr Tyakht* and *Dmitry Alexeev*, SRI of Physical-Chemical Medicine, Moscow.
+
+
 Description
 -----------
 ***MetaFast*** — FAST METAgenome analysis toolkit — is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
@@ -14,7 +20,7 @@ Last stable release can be downloaded from <http://github.com/ulyantsev/metafast
 ### Examples
 `metafast.sh -i sample_1.fastq sample_2.fastq` — runs ***metafast*** with default parameters on Linux on two samples with reads in *sample_1.fastq* and *sample_2.fastq*.
 
-`metafast.sh -i data/*.fastq` — runs ***metafast*** on Linux on all reads files in *data* directory with extension *.fastq*.
+`metafast.sh -i data/*.fastq` — runs ***metafast*** on Linux on all reads files with extension *.fastq* in *data* directory.
 
 `metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq` — runs ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq*. <br/>
 `-m 14G` — using 4 Gb of memory;<br/>
@@ -85,4 +91,8 @@ Print short help message.
 * **-ha, --help-all**<br/>
 Print full help message.
 
+### System requirements
+* **RAM:** *metafast* requires 2-2.5 times more memory than maximum size of processing uncompressed *fastq* file.
+* **Hard disk space:** *metafast* requires 25-30% of total size of processing uncompressed *fastq* files.
+* **Software:** *Java Runtime Environment* 1.6 or higher is required for running *metafast* (nowadays almost any computer already has such software).
 
