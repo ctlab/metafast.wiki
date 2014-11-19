@@ -4,8 +4,8 @@ Fast metagenome analysis toolkit, version 0.1.0.
 
 Authors:
 * **Software:** *Sergey Kazakov* and *Vladimir Ulyantsev*, ITMO University, Saint-Petersburg.
-* **Testing:** *Veronika Dubinkina*, Moscow Institute of Physics and Technology.
-* **Idea:** *Alexandr Tyakht* and *Dmitry Alexeev*, SRI of Physical-Chemical Medicine, Moscow.
+* **Testing:** *Veronika Dubinkina* and *Alexandr Tyakht*, SRI of Physical-Chemical Medicine, Moscow.
+* **Idea:** *Dmitry Alexeev*, SRI of Physical-Chemical Medicine, Moscow.
 
 
 Description
@@ -69,21 +69,21 @@ Launch options:
 * **-ts, --tools**<br/>
 Print available tools.
 * **-t, --tool &lt;arg&gt;**<br/>
-Set certain tool to run. Default tool to run is *matrix-builder* tool.
+Set certain tool to run (by specifying its name). Default tool to run is the *matrix-builder* tool.
 * **-m, --memory &lt;arg&gt;**<br/>
-Memory to use. By default metafast uses 95% of free memory on Linux and 90% of free memory on Windows.
+Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 95% of free memory on Linux and 90% of free memory on Windows.
 * **-p, --available-processors &lt;arg&gt;**<br/>
-Available processors. By default metafast uses all processors in the computer.
+Available processors. By default *metafast* uses all processors in the computer.
 * **-w, --work-dir &lt;arg&gt;**<br/>
 Working directory. The default working directory is *workDir*.
 * **-c, --continue**<br/>
-Continue the previous run in working directory (there is no need to set other input parameters).
+Continue the previous run in working directory (there is no need to set other input parameters except working directory itself).
 * **-s, --start &lt;arg&gt;**<br/>
 First force run stage (with rewriting old results).
 * **-f, --finish &lt;arg&gt;**<br/>
 Finishing stage.
 * **-ea, --enable-assertions**<br/>
-Enable assertions. By default assertions are disabled.
+Enable assertions. If *metafast* works strange you can use this flag for additional checking during working process. By default assertions are disabled.
 * **-v, --verbose**<br/>
 Enable debug output.
 * **-h, --help**<br/>
