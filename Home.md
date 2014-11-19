@@ -23,7 +23,7 @@ Last stable release can be downloaded from <http://github.com/ulyantsev/metafast
 `metafast.sh -i data/*.fastq` — runs ***metafast*** on Linux on all reads files with extension *.fastq* in *data* directory.
 
 `metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq` — runs ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq*. <br/>
-`-m 14G` — using 4 Gb of memory;<br/>
+`-m 4G` — using 4 GB of memory;<br/>
 `-k 7` — use k-mer size of 7 nucleotides;<br/>
 `-b 0` — maximal frequency for a k-mer to be assumed erroneous is 0 (all k-mers are good);<br/>
 `-l 8` — only sequences with at least 8 nucleotides will be added to a component;<br/>
@@ -75,7 +75,7 @@ Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *me
 * **-p, --available-processors &lt;arg&gt;**<br/>
 Available processors. By default *metafast* uses all processors in the computer.
 * **-w, --work-dir &lt;arg&gt;**<br/>
-Working directory. The default working directory is *workDir*.
+Working directory. The default working directory is *workDir/* in current directory.
 * **-c, --continue**<br/>
 Continue the previous run in working directory (there is no need to set other input parameters except working directory itself).
 * **-s, --start &lt;arg&gt;**<br/>
