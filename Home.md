@@ -92,7 +92,7 @@ Print short help message.
 Print full help message.
 
 ### System requirements
-* **RAM:** *metafast* requires 2-2.5 times more memory than maximum size of processing uncompressed *fastq* file.
-* **Hard disk space:** *metafast* requires 25-30% of total size of processing uncompressed *fastq* files.
+* **RAM:** *metafast* requires 2-2.5 times more memory than maximum size of processed uncompressed *fastq* file.
+* **Hard disk space:** *metafast* requires 25-30% of total size of processed uncompressed *fastq* files.
 * **Software:** *Java Runtime Environment* 1.6 or higher is required for running *metafast* (nowadays almost any computer already has such software).
 
