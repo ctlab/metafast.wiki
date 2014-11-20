@@ -1,5 +1,3 @@
-<a id="user-content-description" class="anchor" href="#home" aria-hidden="true"></a>
-
 Welcome to the ***MetaFast*** wiki!
 
 Fast metagenome analysis toolkit, version 0.1.0.
