@@ -1,0 +1,7 @@
+* [Home]()
+* [Description](#description)
+  * [Input files](#input-files)
+  * [Examples](#examples)
+  * [Output](#output)
+* [Running metafast] (#running-metafast)
+  * [System requirements](#system-requirements)
