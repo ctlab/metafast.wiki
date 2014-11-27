@@ -5,14 +5,14 @@ Fast metagenome analysis toolkit, version 0.1.0.
 Authors:
 * **Software:** *Sergey Kazakov* and *Vladimir Ulyantsev*, ITMO University, Saint-Petersburg.
 * **Testing:** *Veronika Dubinkina* and *Alexandr Tyakht*, SRI of Physical-Chemical Medicine, Moscow.
-* **Idea:** *Dmitry Alexeev*, SRI of Physical-Chemical Medicine, Moscow.
+* **Idea, supervisor:** *Dmitry Alexeev*, SRI of Physical-Chemical Medicine, Moscow.
 
 
 Description
 -----------
-***MetaFast*** — FAST METAgenome analysis toolkit — is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
+***MetaFast*** — METAgenome FAST analysis toolkit — is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
 
-Last stable release can be downloaded from <http://github.com/ulyantsev/metafast/releases>. You need only `metafast.sh` to run metafast on Linux (don't forget `chmod a+x metafast.sh`), or only `metafast.bat` to run on Windows OS. 
+Last stable release can be downloaded from <http://github.com/ctlab/metafast/releases>. You need only `metafast.sh` to run metafast on Linux (don't forget `chmod a+x metafast.sh`), or only `metafast.bat` to run on Windows OS. 
 
 ### Input files
 ***MetaFast*** accepts input sequence files of *fastq* and *fasta* formats. Input files can also be compressed with *gzip* of *bzip2*.
@@ -95,4 +95,3 @@ Print full help message.
 * **RAM:** *metafast* requires 2-2.5 times more memory than maximum size of processed uncompressed *fastq* file.
 * **Hard disk space:** *metafast* requires 25-30% of total size of processed uncompressed *fastq* files.
 * **Software:** *Java Runtime Environment* 1.6 or higher is required for running *metafast* (nowadays almost any computer already has such software).
-
