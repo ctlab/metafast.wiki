@@ -106,7 +106,7 @@ NOTE. There is no need to set input parameters — they are loaded from &lt;work
 * **-s, --start &lt;stage-name&gt;**<br/>
 Try to continue the previous run, and rerun program from &lt;stage-name&gt; stage (with rewriting old results).
 * **-f, --finish &lt;stage-name&gt;**<br/>
-Stop after finishing &lt;stage-name&gt; stage.
+Stop after running &lt;stage-name&gt; stage.
 * **-ea, --enable-assertions**<br/>
 Enable assertions. If *metafast* works strange you can use this flag for additional checking during working process. By default assertions are disabled.<br/>
 WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -ea -jar metafast.jar` when you are using `metafast.jar`.
