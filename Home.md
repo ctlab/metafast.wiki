@@ -12,39 +12,61 @@ Description
 -----------
 ***MetaFast*** — METAgenome FAST analysis toolkit — is a software for calculating different statistics of metagenome sequences and building the distance matrix between them.
 
-Last stable release can be downloaded from <http://github.com/ctlab/metafast/releases>. You need only `metafast.sh` to run metafast on Linux (don't forget `chmod a+x metafast.sh`), or only `metafast.bat` to run on Windows OS. 
+Last stable release can be downloaded from <http://github.com/ctlab/metafast/releases>.<br/>
+To run metafast on *Linux* or *Mac OS* download and run `metafast.sh` (don't forget `chmod a+x metafast.sh`).<br/>
+To run on *Windows* download and run `metafast.bat`.<br/>
+To run on other platforms with preinstalled Java you can use `metafast.jar` and run via command `java -jar metafast.jar`.
+
 
 ### Input files
 ***MetaFast*** accepts input sequence files of *fastq* and *fasta* formats. Input files can also be compressed with *gzip* of *bzip2*.
 
 ### Examples
-`metafast.sh -i sample_1.fastq sample_2.fastq` — runs ***metafast*** with default parameters on Linux on two samples with reads in *sample_1.fastq* and *sample_2.fastq*.
+To run ***metafast*** with default parameters on Linux on two samples with reads in *sample_1.fastq* and *sample_2.fastq*:
+~~~
+metafast.sh -i sample_1.fastq sample_2.fastq
+~~~ 
 
-`metafast.sh -i data/*.fastq` — runs ***metafast*** on Linux on all reads files with extension *.fastq* in *data* directory.
+To run ***metafast*** with default parameters on Linux on all reads' files with extension *.fastq* in *data* directory:
+~~~
+metafast.sh -i data/*.fastq
+~~~
 
-`metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq` — runs ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq*. <br/>
+
+To run ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq* with specified parameters:
+~~~
+metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq
+~~~
+Parameters' explanation:
 `-m 4G` — using 4 GB of memory;<br/>
 `-k 7` — use k-mer size of 7 nucleotides;<br/>
 `-b 0` — maximal frequency for a k-mer to be assumed erroneous is 0 (all k-mers are good);<br/>
 `-l 8` — only sequences with at least 8 nucleotides will be added to a component;<br/>
 `-b1 3` — minimum component size is 3 different k-mers.
 
+
 ### Output
-Once ***metafast*** has finished, working directory will contain following results:
+Once ***metafast*** has finished, working directory contains following results:
 
-* `workDir/matrices/dist_matrix_<date>_<time>.txt` — distance matrix between samples (based on [Bray–Curtis dissimilarity](http://en.wikipedia.org/wiki/Bray%E2%80%93Curtis_dissimilarity));
-* `workDir/kmer-counter-many/stats/<in_file>.stat.txt` — k-mers frequency statistics;
-* `workDir/components-cutter/components-stat-<b1>-<b2>.txt` — statistics of extracted components;
-* `workDir/features-calculator/vectors/<in_file>.vec` — characteristic vector for the input file *in_file* (number of k-mers in the input file from each extracted component).
+* `<work-dir>/matrices/dist_matrix_<date>_<time>.txt` — distance matrix between samples (based on [Bray–Curtis dissimilarity](http://en.wikipedia.org/wiki/Bray%E2%80%93Curtis_dissimilarity));
+* `<work-dir>/kmer-counter-many/stats/<in_file>.stat.txt` — k-mers frequency statistics;
+* `<work-dir>/components-cutter/components-stat-<b1>-<b2>.txt` — statistics of extracted components;
+* `<work-dir>/features-calculator/vectors/<in_file>.vec` — characteristic vector for the input file *in_file* (number of k-mers in the input file from each extracted component).
 
+WARNING! On next run in the same `<work-dir>` old distance matrix and k-mers frequency statistics will stay unchanged, but old components, components' statistics and characteristic vectors will be lost!
 
 Running ***metafast***
 ----------------------
 
-Usage:     metafast [&lt;Launch options&gt;] [&lt;Input parameters&gt;]
+**Usage:**<br/>
+&ensp;&ensp;&ensp;&ensp;`metafast.sh [<Launch options>] [<Input parameters>]`<br/>
+&ensp;&ensp;&ensp;&ensp;`metafast.bat [<Launch options>] [<Input parameters>]`<br/>
+&ensp;&ensp;&ensp;&ensp;`java -jar metafast.jar [<Launch options>] [<Input parameters>]`<br/>
+
+
 
 Input parameters:
-* **-i, --reads &lt;args&gt;**<br/>
+* **-i, --reads &lt;files&gt;**<br/>
 List of reads files from single environment. FASTQ, BINQ, FASTA files are acceptable, gzip- and bzip2-compressed files are allowed too.
 * **-k, --k &lt;arg&gt;**<br/>
 K-mer size (in nucleotides, maximum 31 due to realization details). The default value is 31 nucleotide.
@@ -53,9 +75,9 @@ Maximal frequency for a k-mer to be assumed erroneous. The default value is 1 k-
 * **-l, --min-seq-len &lt;arg&gt;**<br/>
 Minimum sequence length to be added to a component (in nucleotides). The default value is 100 nucleotides.
 * **--matrix-file &lt;arg&gt;**<br/>
-Resulting distance matrix file. The default value is *&lt;work_dir&gt;/matrices/dist_matrix_&lt;date&gt;_&lt;time&gt;.txt*.
+Resulting distance matrix file. The default value is *&lt;work-dir&gt;/matrices/dist_matrix_&lt;date&gt;_&lt;time&gt;.txt*.
 * **--stats-dir &lt;arg&gt;**<br/>
-Directory with statistics for kmers. The default value is *&lt;work_dir&gt;/kmer-counter-many/stats*.
+Directory with statistics for kmers. The default value is *&lt;work-dir&gt;/kmer-counter-many/stats*.
 * **-bp, --bottom-cut-percent &lt;arg&gt;**<br/>
 K-mers percent to be assumed erroneous while building sequences in seq-builder. If specified, --maximal-bad-frequency wouldn't be used in *sequence builder*.
 * **-b1, --min-component-size &lt;arg&gt;**<br/>
@@ -68,22 +90,25 @@ Do not print matrix row and column names as given file names.
 Launch options:
 * **-ts, --tools**<br/>
 Print available tools.
-* **-t, --tool &lt;arg&gt;**<br/>
-Set certain tool to run (by specifying its name). Default tool to run is the *matrix-builder* tool.
-* **-m, --memory &lt;arg&gt;**<br/>
-Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 95% of free memory on Linux and 90% of free memory on Windows.
+* **-t, --tool &lt;tool-name&gt;**<br/>
+Set certain tool to run. Default tool to run is the *matrix-builder* tool.
+* **-m, --memory &lt;MEM&gt;**<br/>
+Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 95% of free memory on Linux and 90% of free memory on Windows.<br/>
+WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -Xss24M -Xmx<MEM> -Xms<MEM> -jar metafast.jar` when you are using `metafast.jar`.
 * **-p, --available-processors &lt;arg&gt;**<br/>
 Available processors. By default *metafast* uses all processors in the computer.
 * **-w, --work-dir &lt;arg&gt;**<br/>
-Working directory. The default working directory is *workDir/* in current directory.
+Working directory. The default working directory is *workDir/* in the current directory.
 * **-c, --continue**<br/>
-Continue the previous run in working directory (there is no need to set other input parameters except working directory itself).
-* **-s, --start &lt;arg&gt;**<br/>
-First force run stage (with rewriting old results).
-* **-f, --finish &lt;arg&gt;**<br/>
-Finishing stage.
+Continue the previous run in working directory from last succeed step. <br/>
+NOTE. There is no need to set input parameters — they are loaded from &lt;work-dir&gt;, i.e. the command `metafast.sh -w <work-dir> -c` makes the *metafast* to continue the previous run, saved in &lt;work-dir&gt;.
+* **-s, --start &lt;stage-name&gt;**<br/>
+Try to continue the previous run, and rerun program from &lt;stage-name&gt; stage (with rewriting old results).
+* **-f, --finish &lt;stage-name&gt;**<br/>
+Stop after finishing &lt;stage-name&gt; stage.
 * **-ea, --enable-assertions**<br/>
-Enable assertions. If *metafast* works strange you can use this flag for additional checking during working process. By default assertions are disabled.
+Enable assertions. If *metafast* works strange you can use this flag for additional checking during working process. By default assertions are disabled.<br/>
+WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -ea -jar metafast.jar` when you are using `metafast.jar`.
 * **-v, --verbose**<br/>
 Enable debug output.
 * **-h, --help**<br/>
