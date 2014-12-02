@@ -92,7 +92,7 @@ Launch options:
 Print available tools.
 * **-t, --tool &lt;tool-name&gt;**<br/>
 Set certain tool to run. Default tool to run is the *matrix-builder* tool.<br/>
-NOTE. All input parameters defined above are parameters for the *matrix-builder* tool. Input parameters can be different for other tools. To see help for them, run the command `metafast.sh -t <tool-name>`.
+NOTE. All input parameters defined above are parameters for the *matrix-builder* tool. Input parameters can be different for other tools. To see help for them run the command `metafast.sh -t <tool-name>`.
 * **-m, --memory &lt;MEM&gt;**<br/>
 Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 95% of free memory on Linux and 90% of free memory on Windows.<br/>
 WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -Xss24M -Xmx<MEM> -Xms<MEM> -jar metafast.jar` when you are using `metafast.jar`.
@@ -101,7 +101,7 @@ Available processors. By default *metafast* uses all processors in the computer.
 * **-w, --work-dir &lt;arg&gt;**<br/>
 Working directory. The default working directory is *workDir/* in the current directory.
 * **-c, --continue**<br/>
-Continue the previous run in working directory from last succeed step. <br/>
+Continue the previous run in working directory from last succeed stage. <br/>
 NOTE. There is no need to set input parameters — they are loaded from &lt;work-dir&gt;, i.e. the command `metafast.sh -w <work-dir> -c` makes the *metafast* to continue the previous run, saved in &lt;work-dir&gt;.
 * **-s, --start &lt;stage-name&gt;**<br/>
 Try to continue the previous run, and rerun program from &lt;stage-name&gt; stage (with rewriting old results).
