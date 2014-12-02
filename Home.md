@@ -91,7 +91,8 @@ Launch options:
 * **-ts, --tools**<br/>
 Print available tools.
 * **-t, --tool &lt;tool-name&gt;**<br/>
-Set certain tool to run. Default tool to run is the *matrix-builder* tool.
+Set certain tool to run. Default tool to run is the *matrix-builder* tool.<br/>
+NOTE. All input parameters defined above are parameters for the *matrix-builder* tool. Input parameters can be different for other tools. To see help for them, run the command `metafast.sh -t <tool-name>`.
 * **-m, --memory &lt;MEM&gt;**<br/>
 Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 95% of free memory on Linux and 90% of free memory on Windows.<br/>
 WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -Xss24M -Xmx<MEM> -Xms<MEM> -jar metafast.jar` when you are using `metafast.jar`.
