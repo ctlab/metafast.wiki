@@ -35,10 +35,10 @@ metafast.sh -i data/*.fastq
 
 To run ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq* with specified parameters:
 ~~~
-metafast.sh -m 4G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq
+metafast.sh -m 1G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq
 ~~~
 Parameters' explanation:
-`-m 4G` — using 4 GB of memory;<br/>
+`-m 1G` — using 1 GB of memory;<br/>
 `-k 7` — use k-mer size of 7 nucleotides;<br/>
 `-b 0` — maximal frequency for a k-mer to be assumed erroneous is 0 (all k-mers are good);<br/>
 `-l 8` — only sequences with at least 8 nucleotides will be added to a component;<br/>
