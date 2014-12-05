@@ -33,9 +33,9 @@ metafast.sh -i data/*.fastq
 ~~~
 
 
-To run ***metafast*** on Linux on two samples with reads in *tinytest_A.fastq* and *tinytest_B.fastq* with specified parameters:
+To run ***metafast*** on hand-made test with reads [tinytest_A.fastq](http://github.com/ctlab/metafast/raw/master/test_data/tinytest_A.fastq) and [tinytest_B.fastq](https://github.com/ctlab/metafast/raw/master/test_data/tinytest_B.fastq):
 ~~~
-metafast.sh -m 1G -k 7 -b 0 -l 8 -b1 3 -i test_data/tinytest_A.fastq test_data/tinytest_B.fastq
+metafast.sh -m 1G -k 7 -b 0 -l 8 -b1 3 -i tinytest_A.fastq tinytest_B.fastq
 ~~~
 Parameters' explanation:
 `-m 1G` — using 1 GB of memory;<br/>
@@ -44,11 +44,19 @@ Parameters' explanation:
 `-l 8` — only sequences with at least 8 nucleotides will be added to a component;<br/>
 `-b1 3` — minimum component size is 3 different k-mers.
 
+The distance matrix for this example will be saved in `workDir/matrices/dist_matrix_<date>_<time>.txt` in the current folder:
+~~~
+#       tinytest_A.vec  tinytest_B.vec
+tinytest_A.vec  0.0     0.09090909090909091
+tinytest_B.vec  0.09090909090909091     0.0
+~~~
+The matrix cell in row *i* and column *j* is a distance between *sample i* and *sample j*.
+
 
 ### Output
 Once ***metafast*** has finished, working directory contains following results:
 
-* `<work-dir>/matrices/dist_matrix_<date>_<time>.txt` — distance matrix between samples (based on [Bray–Curtis dissimilarity](http://en.wikipedia.org/wiki/Bray%E2%80%93Curtis_dissimilarity));
+* `<work-dir>/matrices/dist_matrix_<date>_<time>.txt` — distance matrix between samples (based on [Bray–Curtis dissimilarity](http://en.wikipedia.org/wiki/Bray%E2%80%93Curtis_dissimilarity)),  `matrix[i][j]` is a distance between *sample i* and *sample j*;
 * `<work-dir>/kmer-counter-many/stats/<in_file>.stat.txt` — k-mers frequency statistics;
 * `<work-dir>/components-cutter/components-stat-<b1>-<b2>.txt` — statistics of extracted components;
 * `<work-dir>/features-calculator/vectors/<in_file>.vec` — characteristic vector for the input file *in_file* (number of k-mers in the input file from each extracted component).
