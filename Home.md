@@ -75,7 +75,7 @@ Running ***metafast***
 
 Input parameters:
 * **-i, --reads &lt;files&gt;**<br/>
-List of reads files from single environment. FASTQ, BINQ, FASTA files are acceptable, gzip- and bzip2-compressed files are allowed too. Files can be set by bash regexp such as "%/dir/*" or `cat filelist.txt`
+List of reads files from single environment. FASTQ, BINQ, FASTA files are acceptable, gzip- and bzip2-compressed files are allowed too. Files can be set by bash regexp such as "%/dir/*" or "`cat filelist.txt`"
 * **-k, --k &lt;arg&gt;**<br/>
 K-mer size (in nucleotides, maximum 31 due to realization details). The default value is 31 nucleotide.
 * **-b, --maximal-bad-frequency &lt;arg&gt;**<br/>
