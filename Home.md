@@ -150,7 +150,7 @@ NOTE. All input parameters defined above are parameters for the *matrix-builder*
 Memory to use (values with suffix, for example: 1500M, 4G, etc.). By default *metafast* uses 90% of free memory.<br/>
 WARNING! The parameter works only with `metafast.sh` and `metafast.bat` scripts. Use `java -Xss24M -Xmx<MEM> -Xms<MEM> -jar metafast.jar` when you are using `metafast.jar`.
 * **-p, --available-processors &lt;arg&gt;**<br/>
-Available processors. By default *metafast* uses all processors in the computer.
+Available processors. By default *metafast* uses all available processors.
 * **-w, --work-dir &lt;arg&gt;**<br/>
 Working directory. The default working directory is *workDir/* in the current directory.
 * **-c, --continue**<br/>
